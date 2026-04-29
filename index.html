@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本機選色工具</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="圖片取色工作區">
+        <header class="topbar">
+          <div>
+            <h1>本機選色工具</h1>
+            <p>點圖片、貼上截圖，或用螢幕取色器擷取任何可見位置。</p>
+          </div>
+          <div class="toolbar-actions">
+            <button id="screenPicker" class="primary-action" type="button">
+              <span aria-hidden="true">⌖</span>
+              螢幕取色
+            </button>
+            <button id="screenCapture" class="secondary-action" type="button">
+              <span aria-hidden="true">◫</span>
+              擷取畫面
+            </button>
+          </div>
+        </header>
+
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <input id="imageInput" type="file" accept="image/*" />
+          <canvas id="canvas" aria-label="可點擊取色的圖片畫布"></canvas>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">▣</div>
+            <h2>拖曳圖片到這裡</h2>
+            <p>也可以貼上截圖、選擇檔案，或輸入圖片網址。</p>
+            <button id="fileButton" class="secondary-action" type="button">選擇圖片</button>
+          </div>
+        </div>
+
+        <form id="urlForm" class="url-row">
+          <label for="imageUrl">圖片網址</label>
+          <input id="imageUrl" type="url" placeholder="https://example.com/image.png" />
+          <button type="submit">載入</button>
+        </form>
+      </section>
+
+      <aside class="inspector" aria-label="顏色資訊">
+        <div class="color-preview">
+          <div id="swatch" class="swatch"></div>
+          <div>
+            <p class="eyebrow">目前顏色</p>
+            <strong id="hexValue">#FFFFFF</strong>
+          </div>
+        </div>
+
+        <div class="readouts">
+          <label>
+            <span>RGB</span>
+            <button class="copy-button" type="button" data-copy="rgbValue">複製</button>
+            <output id="rgbValue">rgb(255, 255, 255)</output>
+          </label>
+          <label>
+            <span>CMYK / YMCK</span>
+            <button class="copy-button" type="button" data-copy="cmykValue">複製</button>
+            <output id="cmykValue">cmyk(0%, 0%, 0%, 0%)</output>
+          </label>
+          <label>
+            <span>HEX</span>
+            <button class="copy-button" type="button" data-copy="hexValue">複製</button>
+            <output id="hexOutput">#FFFFFF</output>
+          </label>
+        </div>
+
+        <section class="palette-section">
+          <div class="section-title">
+            <h2>取色紀錄</h2>
+            <button id="clearHistory" class="ghost-button" type="button">清除</button>
+          </div>
+          <div id="history" class="history" aria-live="polite"></div>
+        </section>
+
+        <p id="status" class="status" role="status">
+          若螢幕取色沒有反應，請用擷取畫面，再點擊擷取後的畫面取色。
+        </p>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
